@@ -1,0 +1,35 @@
+[Unit]
+Description=Polkadot Node
+Documentation=https://wiki.polkadot.network
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=polkadot
+Group=polkadot
+
+ExecStart=/usr/local/bin/polkadot \
+    --chain polkadot \
+    --base-path /var/lib/polkadot \
+    --name "my-polkadot-node" \
+    --rpc-port 9933 \
+    --ws-port 9944 \
+    --rpc-cors all \
+    --rpc-methods Safe \
+    --prometheus-port 9615 \
+    --prometheus-external \
+    --telemetry-url "wss://telemetry.polkadot.io/submit/ 0" \
+    --state-pruning 256 \
+    --blocks-pruning 256
+
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=65535
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=polkadot
+
+[Install]
+WantedBy=multi-user.target

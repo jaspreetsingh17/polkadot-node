@@ -1,0 +1,17 @@
+{
+  "name": "polkadot-node",
+  "bootNodes": [],
+  "telemetryEndpoints": [
+    ["wss://telemetry.polkadot.io/submit/", 0]
+  ],
+  "protocolId": "dot",
+  "properties": {
+    "ss58Format": 0,
+    "tokenDecimals": 10,
+    "tokenSymbol": "DOT"
+  },
+  "relay_chain": "polkadot",
+  "para_id": null,
+  "consensusEngine": null,
+  "codeSubstitutes": {}
+}

@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  polkadot:
+    image: parity/polkadot:latest
+    container_name: polkadot-node
+    restart: unless-stopped
+    ports:
+      - "30333:30333"
+      - "9933:9933"
+      - "9944:9944"
+      - "9615:9615"
+    volumes:
+      - polkadot-data:/polkadot
+    command:
+      - --chain=polkadot
+      - --base-path=/polkadot
+      - --name=my-polkadot-node
+      - --rpc-port=9933
+      - --ws-port=9944
+      - --rpc-cors=all
+      - --rpc-methods=Safe
+      - --rpc-external
+      - --ws-external
+      - --prometheus-port=9615
+      - --prometheus-external
+      - --telemetry-url=wss://telemetry.polkadot.io/submit/ 0
+      - --state-pruning=256
+      - --blocks-pruning=256
+    healthcheck:
+      test: ["CMD", "curl", "-f", "-H", "Content-Type: application/json", "-d", "{\"id\":1, \"jsonrpc\":\"2.0\", \"method\": \"system_health\"}", "http://localhost:9933"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+    networks:
+      - polkadot-network
+
+volumes:
+  polkadot-data:
+
+networks:
+  polkadot-network:
+    driver: bridge
